@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CampusFlow helps students manage tasks, attendance and notes.">
+  <title>CampusFlow | Student Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">C</span><span>CampusFlow</span></a>
+      <p class="side-label">WORKSPACE</p>
+      <nav>
+        <button class="nav-link active" data-view="dashboard">▦ <span>Dashboard</span></button>
+        <button class="nav-link" data-view="tasks">✓ <span>My Tasks</span></button>
+        <button class="nav-link" data-view="attendance">▤ <span>Attendance</span></button>
+        <button class="nav-link" data-view="notes">▧ <span>Quick Notes</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="tip-card"><span>✦ Study tip</span><p>Small progress every day adds up to big results.</p></div>
+        <button id="themeToggle" class="theme-toggle">◐ <span>Toggle theme</span></button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow" id="dateLine">YOUR STUDENT SPACE</p><h1 id="pageTitle">Dashboard</h1></div>
+        <div class="profile"><div class="avatar">S</div><div><strong>Student</strong><small>My workspace</small></div></div>
+      </header>
+
+      <section id="dashboardView" class="view active-view">
+        <div class="welcome-panel">
+          <div><p class="eyebrow light">YOUR DAY, YOUR PACE</p><h2>Make today count.</h2><p>Keep your college life organised, one task at a time.</p></div>
+          <div class="welcome-icon">✦</div>
+        </div>
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon purple">▣</span><p>Total tasks</p><strong id="totalTasks">0</strong><small>Across your workspace</small></article>
+          <article class="stat-card"><span class="stat-icon green">✓</span><p>Completed</p><strong id="completedTasks">0</strong><small>Tasks finished</small></article>
+          <article class="stat-card"><span class="stat-icon orange">◷</span><p>Pending</p><strong id="pendingTasks">0</strong><small>Still on your list</small></article>
+          <article class="stat-card"><span class="stat-icon blue">▤</span><p>Attendance</p><strong id="attendanceRate">0%</strong><small>Overall attendance</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="panel"><div class="panel-heading"><div><p class="eyebrow">STAY ON TRACK</p><h3>Recent tasks</h3></div><button class="text-button" data-go="tasks">View all →</button></div><div id="recentTasks" class="task-list"></div></article>
+          <article class="panel progress-panel"><p class="eyebrow">YOUR PROGRESS</p><h3>Task completion</h3><div class="progress-ring" id="progressRing"><div><strong id="progressValue">0%</strong><small>completed</small></div></div><p class="muted center" id="progressCaption">Add a task to get started.</p></article>
+        </div>
+      </section>
+
+      <section id="tasksView" class="view">
+        <div class="section-intro"><div><p class="eyebrow">PLAN YOUR WORK</p><h2>My Tasks</h2><p class="muted">Keep assignments and deadlines in one place.</p></div><button class="primary-button" id="addTaskBtn">＋ Add task</button></div>
+        <div class="panel">
+          <div class="toolbar"><input id="taskSearch" type="search" placeholder="Search tasks..."><select id="taskFilter"><option value="all">All tasks</option><option value="pending">Pending</option><option value="completed">Completed</option></select></div>
+          <div id="taskList" class="task-list"></div>
+        </div>
+      </section>
+
+      <section id="attendanceView" class="view">
+        <div class="section-intro"><div><p class="eyebrow">TRACK YOUR CLASSES</p><h2>Attendance</h2><p class="muted">Record your attendance subject by subject.</p></div></div>
+        <div class="panel">
+          <form id="attendanceForm" class="inline-form"><input id="subjectName" placeholder="Subject name" required maxlength="35"><button class="primary-button" type="submit">＋ Add subject</button></form>
+          <div id="attendanceList" class="attendance-list"></div>
+        </div>
+        <p class="helper-text">Tip: Use the Present and Absent buttons after each class. Your records are saved in this browser.</p>
+      </section>
+
+      <section id="notesView" class="view">
+        <div class="section-intro"><div><p class="eyebrow">SAVE YOUR IDEAS</p><h2>Quick Notes</h2><p class="muted">A simple space for reminders and study notes.</p></div></div>
+        <div class="panel note-composer"><textarea id="noteInput" rows="3" placeholder="Write a note or reminder..."></textarea><div class="composer-footer"><small class="muted">Your notes are saved automatically after adding.</small><button class="primary-button" id="addNoteBtn">＋ Save note</button></div></div>
+        <div id="notesList" class="notes-grid"></div>
+      </section>
+
+      <footer>CampusFlow <span>•</span> Built for better student routines</footer>
+    </main>
+  </div>
+
+  <dialog id="taskDialog">
+    <form id="taskForm" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">TASK DETAILS</p><h3 id="dialogTitle">Add a task</h3></div><button type="button" class="close-button" id="closeDialog" aria-label="Close">×</button></div>
+      <input type="hidden" id="taskId">
+      <label for="taskTitle">Task title</label><input id="taskTitle" required maxlength="80" placeholder="e.g. Complete Java assignment">
+      <label for="taskSubject">Subject / category</label><input id="taskSubject" maxlength="40" placeholder="e.g. Java">
+      <label for="taskDue">Due date</label><input id="taskDue" type="date">
+      <label for="taskPriority">Priority</label><select id="taskPriority"><option>Medium</option><option>High</option><option>Low</option></select>
+      <div class="dialog-actions"><button type="button" class="secondary-button" id="cancelDialog">Cancel</button><button class="primary-button" type="submit">Save task</button></div>
+    </form>
+  </dialog>
+  <script src="js/app.js"></script>
+</body>
+</html>
